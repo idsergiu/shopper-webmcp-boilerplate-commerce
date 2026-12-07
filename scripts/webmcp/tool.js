@@ -1,4 +1,5 @@
 import { toolError } from './errors.js';
+import { validateInput } from './schema.js';
 
 export const READ_ONLY = Object.freeze({ readOnlyHint: true });
 
@@ -17,8 +18,9 @@ export function defineTool({
     inputSchema: inputSchema || { type: 'object', properties: {} },
     annotations: annotations || {},
     async execute(input, options = {}) {
-      const args = input && typeof input === 'object' ? input : {};
+      let args = input && typeof input === 'object' ? input : {};
       try {
+        args = validateInput(args, inputSchema || { type: 'object' });
         return await run(args, options);
       } catch (error) {
         console.error(`[webmcp] ${name} failed`, error);

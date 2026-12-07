@@ -122,6 +122,12 @@ const TENANT_NOT_FOUND = [
   'the Commerce service does not recognize this storefront\'s environment id',
 ];
 
+// Gateway GraphQL validation: a variable has the wrong type.
+const INVALID_ARGUMENT = [
+  'invalid_request',
+  'an argument has the wrong type or shape; check it against the tool input schema',
+];
+
 function graphqlCategory(error) {
   const category = error?.extensions?.category;
   return typeof category === 'string' ? category : null;
@@ -135,6 +141,7 @@ function graphqlMapping(error) {
   // Live Search: errorCode 1001 "No index was found for this request".
   if (extensions.service === 'search' && extensions.errorCode === 1001) return NO_SEARCH_INDEX;
   if (extensions.code === 'tenant_not_found') return TENANT_NOT_FOUND;
+  if (extensions.code === 'VALIDATION_INVALID_TYPE_VARIABLE') return INVALID_ARGUMENT;
   return null;
 }
 

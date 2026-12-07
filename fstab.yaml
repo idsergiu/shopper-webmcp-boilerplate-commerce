@@ -1,0 +1,7 @@
+mountpoints:
+  /:
+    url: https://content.da.live/idsergiu/shopper-webmcp-boilerplate-commerce/
+    type: markup
+
+folders:
+  /products/: /products/default

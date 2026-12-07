@@ -321,6 +321,13 @@ export async function loadCommerceLazy() {
   await import('./acdl/adobe-client-data-layer.min.js');
 
   trackHistory();
+
+  // Expose shopper tools to in-browser AI agents (WebMCP), when supported.
+  if (document.modelContext || navigator.modelContext) {
+    import('./webmcp/index.js')
+      .then(({ registerCommerceTools }) => registerCommerceTools())
+      .catch((error) => console.warn('[webmcp] registration failed', error));
+  }
 }
 
 /**

@@ -18,7 +18,6 @@ talks to Commerce through the storefront's own GraphQL clients.
 | Checkout (`tools/checkout.js`) | `set_guest_email`, `set_shipping_address`, `get_available_shipping_methods`, `set_shipping_method`, `set_billing_address`, `get_available_payment_methods`, `set_payment_method`, `place_order` |
 | Payments (`tools/payments.js`) | `get_payment_configuration`, `create_payment_order`, `get_payment_order` |
 | Orders (`tools/orders.js`) | `guest_order`, `guest_order_by_token`, `customer_orders` |
-| Miles (`tools/miles.js`, KrisShop only) | `product_miles`, `product_search_with_miles` |
 
 ## How it differs from the MCP server
 
@@ -47,7 +46,6 @@ Set these in the storefront config (`getConfigValue`):
 | Key | Default | Effect |
 | --- | --- | --- |
 | `commerce-webmcp-enabled` | on | Set to `false` to register no tools |
-| `commerce-webmcp-miles-enabled` | off | Set to `true` to register the miles tools (KrisShop PaaS only) |
 
 Registration happens in `loadCommerceLazy()` (`scripts/commerce.js`), and only
 when the browser exposes a model context. Other browsers never download this
@@ -67,6 +65,7 @@ module.
 
 ## Queries
 
-`queries.js` is generated from the server's `src/mcp_server/queries.py`
-(`obtainOAuth2AccessToken` excluded). Regenerate it instead of editing it by
-hand when the server queries change.
+`queries.js` is generated from the server's `src/mcp_server/queries.py`,
+excluding `obtainOAuth2AccessToken`, the KrisShop miles queries and
+`productVariantsSummary`. Regenerate it instead of editing it by hand when
+the server queries change.

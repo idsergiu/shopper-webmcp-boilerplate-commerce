@@ -193,8 +193,3 @@ export function toolError(error, action) {
   if (upstream) result.upstream_message = upstream;
   return result;
 }
-
-/** The `message` of `toolError`, for single string fields such as `miles_error`. */
-export function toolErrorMessage(error, action) {
-  return toolError(error, action).message;
-}

@@ -3,7 +3,7 @@ import { QUERIES } from './queries.js';
 import { GatewayError, GraphQLQueryError, ToolRequestError } from './errors.js';
 
 // Queries served by Catalog Service / Live Search. Everything else (cart,
-// checkout, payments, orders, native product miles) goes to Commerce Core,
+// checkout, payments, orders) goes to Commerce Core,
 // whose client already carries the signed-in shopper's Authorization header.
 const CATALOG_QUERIES = new Set([
   'productSearch',
@@ -11,7 +11,6 @@ const CATALOG_QUERIES = new Set([
   'productData',
   'categoryData',
   'productVariants',
-  'productVariantsSummary',
   'productRecommendations',
   'facetsSearch',
   'attributeMetadata',

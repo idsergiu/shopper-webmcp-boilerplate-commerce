@@ -4,11 +4,9 @@ import { cartTools } from './tools/cart.js';
 import { checkoutTools } from './tools/checkout.js';
 import { paymentTools } from './tools/payments.js';
 import { orderTools } from './tools/orders.js';
-import { milesTools } from './tools/miles.js';
 
 let controller = null;
 
-const isOn = (value) => value === true || value === 'true';
 const isOff = (value) => value === false || value === 'false';
 
 function readConfig(key) {
@@ -25,11 +23,9 @@ function readConfig(key) {
  */
 export const getModelContext = () => document.modelContext || navigator.modelContext || null;
 
-/** Every tool this storefront exposes, honouring the config flags. */
+/** Every tool this storefront exposes. */
 export function getCommerceTools() {
-  const tools = [...catalogTools, ...cartTools, ...checkoutTools, ...paymentTools, ...orderTools];
-  if (isOn(readConfig('commerce-webmcp-miles-enabled'))) tools.push(...milesTools);
-  return tools;
+  return [...catalogTools, ...cartTools, ...checkoutTools, ...paymentTools, ...orderTools];
 }
 
 /** Remove every tool registered by registerCommerceTools(). */

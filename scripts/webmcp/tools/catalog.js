@@ -17,7 +17,7 @@ const SEARCH_SETUP_ERRORS = `${SETUP_ERRORS} no_search_index means Live Search i
   + 'this store, so search tools will not work.';
 
 /** Live Search product search, shaped like the shopper MCP server's product_search. */
-export async function productSearch({
+async function productSearch({
   phrase, current_page: currentPage, page_size: pageSize, filter, sort, context, attributes,
   includeFacets = false, signal,
 }) {
@@ -72,15 +72,15 @@ async function productsData(skus, attributes, includeAll, signal) {
 }
 
 /** Variants of a configurable product, shaped like the server's product_variants. */
-export async function getProductVariants({
-  sku, optionIds, pageSize, cursor, summary = false, signal,
+async function getProductVariants({
+  sku, optionIds, pageSize, cursor, signal,
 }) {
   const variables = { sku };
   if (optionIds != null) variables.optionIds = optionIds;
   if (pageSize != null) variables.pageSize = pageSize;
   if (cursor != null) variables.cursor = cursor;
   const response = await executeGraphql(
-    summary ? 'productVariantsSummary' : 'productVariants',
+    'productVariants',
     variables,
     { signal },
   );

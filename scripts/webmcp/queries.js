@@ -357,66 +357,6 @@ export const QUERIES = {
   }
 }
 `,
-  productMiles: `query ProductMilesQuery($skus: [String!]) {
-  products(filter: { sku: { in: $skus } }, pageSize: 1, currentPage: 1) {
-    items {
-      sku
-      custom_attributes {
-        miles_point_excl_tax
-        miles_point_incl_tax
-      }
-      price_range {
-        minimum_price {
-          final_price_excluding_tax {
-            value
-            currency
-          }
-          final_price_including_tax {
-            value
-            currency
-          }
-        }
-      }
-    }
-  }
-}
-`,
-  productsMiles: `query ProductsMilesQuery($skus: [String!], $pageSize: Int) {
-  products(filter: { sku: { in: $skus } }, pageSize: $pageSize, currentPage: 1) {
-    items {
-      sku
-      ...MilesFields
-      ... on ConfigurableProduct {
-        variants {
-          product {
-            sku
-            ...MilesFields
-          }
-        }
-      }
-    }
-  }
-}
-
-fragment MilesFields on ProductInterface {
-  custom_attributes {
-    miles_point_excl_tax
-    miles_point_incl_tax
-  }
-  price_range {
-    minimum_price {
-      final_price_excluding_tax {
-        value
-        currency
-      }
-      final_price_including_tax {
-        value
-        currency
-      }
-    }
-  }
-}
-`,
   categoryData: `query CategoryQuery($ids: [String!]) {
     categories(ids: $ids, roles:["active"], subtree: {depth: 3, startLevel: 1}) {
         id
@@ -527,52 +467,6 @@ fragment MilesFields on ProductInterface {
               }
             }
             roles
-          }
-        }
-      }
-    }
-    cursor
-  }
-}
-`,
-  productVariantsSummary: `query VariantsSummaryQuery($sku: String!, $optionIds: [String!], $pageSize: Int, $cursor: String) {
-  variants(sku: $sku, optionIds: $optionIds, pageSize: $pageSize, cursor: $cursor) {
-    variants {
-      selections
-      product {
-        __typename
-        sku
-        name
-        inStock
-        lowStock
-        addToCartAllowed
-        url
-        urlKey
-        attributes(roles: []) {
-          label
-          name
-          roles
-          value
-        }
-        images(roles: []) {
-          label
-          roles
-          url
-        }
-        ... on SimpleProductView {
-          price {
-            final {
-              amount {
-                currency
-                value
-              }
-            }
-            regular {
-              amount {
-                currency
-                value
-              }
-            }
           }
         }
       }

@@ -3,6 +3,7 @@ import {
   ATTRIBUTES_SCHEMA, CONTEXT_SCHEMA, FILTER_SCHEMA, READ_ONLY, SORT_SCHEMA,
   defineTool, filterAttributes,
 } from '../tool.js';
+import { buildSearchContext, normalizeFilter, normalizeSort } from '../search-input.js';
 
 export const CAPABILITY_NO_MERCHANDISING_FACETS = 'no_merchandising_facets';
 export const CAPABILITY_NO_FILTERABLE_ATTRIBUTES = 'no_filterable_attributes';
@@ -21,12 +22,13 @@ async function productSearch({
   phrase, current_page: currentPage, page_size: pageSize, filter, sort, context, attributes,
   includeFacets = false, signal,
 }) {
-  const variables = { phrase: phrase || '' };
+  const variables = { phrase: phrase || '', context: buildSearchContext(context) };
   if (currentPage != null) variables.current_page = currentPage;
   if (pageSize != null) variables.page_size = pageSize;
-  if (filter != null) variables.filter = filter;
-  if (sort != null) variables.sort = sort;
-  if (context != null) variables.context = context;
+  const filters = normalizeFilter(filter);
+  if (filters) variables.filter = filters;
+  const sorts = normalizeSort(sort);
+  if (sorts) variables.sort = sorts;
 
   const response = await executeGraphql(
     includeFacets ? 'productSearchWithFacets' : 'productSearch',
@@ -96,7 +98,8 @@ async function getProductVariants({
 
 async function facetsSearch(phrase, filter, signal) {
   const variables = { phrase: phrase || '' };
-  if (filter?.length) variables.filter = filter;
+  const filters = normalizeFilter(filter);
+  if (filters?.length) variables.filter = filters;
   const response = await executeGraphql('facetsSearch', variables, { signal });
   const search = response.data?.productSearch;
   if (!search) return { message: 'No facets available', total_count: 0, facets: [] };

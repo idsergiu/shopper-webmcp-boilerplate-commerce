@@ -39,15 +39,17 @@ export const FILTER_SCHEMA = {
   items: {
     type: 'object',
     properties: {
-      attribute: { type: 'string' },
-      eq: { type: ['string', 'number', 'boolean'] },
-      in: { type: 'array', items: { type: ['string', 'number'] } },
+      attribute: { type: 'string', description: 'Attribute code, e.g. "color" or "categories".' },
+      eq: { type: 'string', description: 'Exact value (a plain string, not an object).' },
+      in: { type: 'array', items: { type: 'string' }, minItems: 1 },
       range: {
         type: 'object',
         properties: { from: { type: 'number' }, to: { type: 'number' } },
+        additionalProperties: false,
       },
     },
     required: ['attribute'],
+    additionalProperties: false,
   },
 };
 
@@ -66,8 +68,21 @@ export const SORT_SCHEMA = {
 
 export const CONTEXT_SCHEMA = {
   type: 'object',
-  description: 'Optional Live Search query context, e.g. {"userViewHistory": [{"sku": "SKU123", "dateTime": "2026-01-01T00:00:00.000Z"}]}. '
-    + 'The shopper\'s customer group is already applied by the storefront.',
+  description: 'Optional Live Search query context. Omit it unless you have view history. '
+    + 'The shopper\'s customer group is always applied by the storefront and cannot be set.',
+  properties: {
+    userViewHistory: {
+      type: 'array',
+      description: 'Recently viewed products, e.g. [{"sku": "SKU123", "dateTime": "2026-01-01T00:00:00.000Z"}].',
+      items: {
+        type: 'object',
+        properties: { sku: { type: 'string' }, dateTime: { type: 'string' } },
+        required: ['sku', 'dateTime'],
+        additionalProperties: false,
+      },
+    },
+  },
+  additionalProperties: false,
 };
 
 export const ATTRIBUTES_SCHEMA = {

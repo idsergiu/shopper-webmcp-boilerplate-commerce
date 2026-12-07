@@ -84,6 +84,7 @@ export const CUSTOMER_ORDERS_PATH = `${CUSTOMER_PATH}/orders`;
 export const CUSTOMER_RETURNS_PATH = `${CUSTOMER_PATH}/returns`;
 export const CUSTOMER_ADDRESS_PATH = `${CUSTOMER_PATH}/address`;
 export const CUSTOMER_LOGIN_PATH = `${CUSTOMER_PATH}/login`;
+export const CUSTOMER_CREATE_PATH = `${CUSTOMER_PATH}/create`;
 export const CUSTOMER_ACCOUNT_PATH = `${CUSTOMER_PATH}/account`;
 export const CUSTOMER_FORGOTPASSWORD_PATH = `${CUSTOMER_PATH}/forgotpassword`;
 export const SALES_ORDER_VIEW_PATH = '/sales/order/view/';
@@ -320,6 +321,13 @@ export async function loadCommerceLazy() {
   await import('./acdl/adobe-client-data-layer.min.js');
 
   trackHistory();
+
+  // Expose shopper tools to in-browser AI agents (WebMCP), when supported.
+  if (document.modelContext || navigator.modelContext) {
+    import('./webmcp/index.js')
+      .then(({ registerCommerceTools }) => registerCommerceTools())
+      .catch((error) => console.warn('[webmcp] registration failed', error));
+  }
 }
 
 /**

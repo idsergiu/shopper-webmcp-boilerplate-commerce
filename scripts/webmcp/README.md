@@ -35,6 +35,12 @@ talks to Commerce through the storefront's own GraphQL clients.
   - `sign_in_required`: `customer_orders` was called by a signed-out shopper.
   - `aborted`: the agent cancelled the call.
   - `upstream_unavailable`: a network failure.
+- **Input is validated in the page.** Browsers don't enforce `inputSchema`,
+  so `defineTool` checks every call against it (`schema.js`). Loose scalars
+  are coerced (`"2"` to `2`, a single value to `[value]`). Anything else
+  returns `invalid_request` naming the field, e.g. `items[0].quantity must be
+  a number`. Search always sends the storefront's customer group; agents
+  can't set it (`search-input.js`).
 - **Annotations:** read tools set `readOnlyHint`. `place_order` and
   `create_payment_order` set `consequentialHint`, so the browser can ask the
   shopper to confirm.
